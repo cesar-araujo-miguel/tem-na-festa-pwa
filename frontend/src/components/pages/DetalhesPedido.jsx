@@ -16,6 +16,9 @@ import PagamentosPedido from "../detalhesPedido/PagamentosPedido";
 import ModalAdicionarPagamento from "../detalhesPedido/ModalAdicionarPagamento";
 import ModalConfirmacao from "../shared/modal/ModalConfirmacao";
 import FiltroDropdown from "../pedidos/FiltroDropdown";
+import CompartilharPedido from "../detalhesPedido/CompartilharPedido";
+import { linhaEndereco, montarTextoPedido } from "../../utils/compartilharPedido";
+import { gerarFichaPedido } from "../../utils/fichaPedido";
 
 
 import { api } from "../../services/api";
@@ -137,7 +140,6 @@ function DetalhesPedido() {
     const timeoutNotificacaoErro = useRef(null);
     const [statusAtualizando, setStatusAtualizando] = useState(false);
     const [statusSelecionado, setStatusSelecionado] = useState(null);
-    const [notificarCliente, setNotificarCliente] = useState(false);
     const [unidadeAjusteItens, setUnidadeAjusteItens] = useState("R$");
     const [metodosPagamento, setMetodosPagamento] = useState([]);
     const [modalAdicionarPagamentoOpen, setModalAdicionarPagamentoOpen] = useState(false);
@@ -502,7 +504,8 @@ function DetalhesPedido() {
             const response = await api.patch(`/pedidos/${pedidoApi.id}/status`, {
                 novoStatus,
                 observacao: "",
-                notificarCliente,
+                // O aviso ao cliente agora é manual, pelo botão "Compartilhar".
+                notificarCliente: false,
             });
             setPedidoApi((atual) => ({ ...atual, ...response.data }));
             setPedido((atual) => ({
@@ -511,20 +514,14 @@ function DetalhesPedido() {
                 statusProducao: response.data.statusProducao,
             }));
             setStatusSelecionado(null);
-            setNotificarCliente(false);
-            if (response.headers?.["x-notificacao-cliente"] === "falhou") {
-                mostrarErroNotificacao("O status foi atualizado, mas não foi possível enviar a mensagem ao cliente. O cliente não foi notificado.");
-            } else {
-                window.clearTimeout(timeoutNotificacaoErro.current);
-                setMensagemErroNotificacao("");
-                setMensagemSucesso("Status do pedido atualizado com sucesso!");
-                window.setTimeout(() => setMensagemSucesso(""), 3000);
-            }
+            window.clearTimeout(timeoutNotificacaoErro.current);
+            setMensagemErroNotificacao("");
+            setMensagemSucesso("Status do pedido atualizado com sucesso!");
+            window.setTimeout(() => setMensagemSucesso(""), 3000);
         } catch (error) {
             console.error("Erro ao atualizar status do pedido:", error);
             const mensagem = mensagemErroStatusPedido(error);
             setStatusSelecionado(null);
-            setNotificarCliente(false);
             setMensagemSucesso("");
             mostrarErroNotificacao(mensagem);
         } finally {
@@ -608,6 +605,16 @@ function DetalhesPedido() {
     const podeEditarItens = !pedidoAtrasado && !pedido.deletado
         && !["EM_PRODUCAO", "PRONTO_PARA_ENTREGA", "ENTREGUE", "CANCELADO"].includes(pedido.statusProducao);
     const statusExibido = statusSelecionado ?? pedido.status;
+    const textoCompartilhar = montarTextoPedido({
+        pedido,
+        numero: pedidoApi?.id ?? String(pedido.id).replace("#", ""),
+        clienteNome: pedido.clienteNome,
+        status: formatarStatus(pedido.status),
+        endereco: enderecoPedido,
+        totalPedido,
+        totalPago,
+        totalAPagar,
+    });
 
     return (
         <div className="produtos-layout">
@@ -645,10 +652,7 @@ function DetalhesPedido() {
                                 className={`status-pedido-dropdown badge-status ${classeStatusPedido(statusExibido)}`}
                                 menuClassName="status-pedido-dropdown-menu"
                                 value={statusExibido}
-                                onChange={(valor) => {
-                                    setNotificarCliente(false);
-                                    setStatusSelecionado(valor === pedido.status ? null : valor);
-                                }}
+                                onChange={(valor) => setStatusSelecionado(valor === pedido.status ? null : valor)}
                                 disabled={statusAtualizando || !pedidoApi || !proximosStatusPermitidos(pedido.status).length}
                                 label="Alterar status do pedido"
                                 options={[pedido.status, ...proximosStatusPermitidos(pedido.status)].map((status) => ({
@@ -705,16 +709,45 @@ function DetalhesPedido() {
 
                     </div>
 
-                    <button
-                        className="btn-voltar"
-                        onClick={() =>
-                            navigate("/pedidos")
-                        }
-                    >
-                        <ion-icon name="arrow-back-outline"></ion-icon>
-                        <span className="btn-voltar-texto-desktop">Voltar Para Todos Pedidos</span>
-                        <span className="btn-voltar-texto-mobile">Voltar</span>
-                    </button>
+                    <div className="pedido-header-acoes">
+                        <button
+                            className="btn-voltar"
+                            onClick={() =>
+                                navigate("/pedidos")
+                            }
+                        >
+                            <ion-icon name="arrow-back-outline"></ion-icon>
+                            <span className="btn-voltar-texto-desktop">Voltar Para Todos Pedidos</span>
+                            <span className="btn-voltar-texto-mobile">Voltar</span>
+                        </button>
+
+                        <CompartilharPedido
+                            titulo={`Pedido #${pedidoApi?.id ?? ""}`}
+                            texto={textoCompartilhar}
+                            telefoneCliente={clienteEditavel?.whatsapp || clienteEditavel?.telefone}
+                            nomeArquivo={`pedido-${pedidoApi?.id ?? "tem-na-festa"}.png`}
+                            gerarImagem={() => gerarFichaPedido({
+                                numero: pedidoApi?.id ?? String(pedido.id).replace("#", ""),
+                                dataPedido: pedido.datas.dataPedido,
+                                dataEntrega: pedido.datas.dataRetirada,
+                                clienteNome: pedido.clienteNome,
+                                telefone: clienteEditavel?.whatsapp || clienteEditavel?.telefone,
+                                endereco: linhaEndereco(enderecoPedido),
+                                itens: pedido.itens,
+                                taxaEntrega: pedido.taxaEntrega,
+                                desconto: pedido.descontoPedido,
+                                total: totalPedido,
+                                pago: totalPago,
+                                falta: totalAPagar,
+                                metodos: metodosPagamento.map((metodo) => metodo.nome),
+                                metodosUsados: pedido.pagamentos
+                                    .filter((pagamento) => pagamento.statusPagamento !== "CANCELADO")
+                                    .map((pagamento) => pagamento.metodo),
+                                evento: pedido.eventoNome !== "Sem evento" ? pedido.eventoNome : "",
+                                observacao: pedido.observacao,
+                            })}
+                        />
+                    </div>
 
                 </div>
 
@@ -832,24 +865,10 @@ function DetalhesPedido() {
             <ModalConfirmacao
                 open={Boolean(statusSelecionado && statusSelecionado !== pedido.status)}
                 titulo="Confirmar alteração de status"
-                onClose={() => {
-                    setStatusSelecionado(null);
-                    setNotificarCliente(false);
-                }}
+                onClose={() => setStatusSelecionado(null)}
                 onConfirmar={confirmarAlteracaoStatus}
                 confirmando={statusAtualizando}
                 mensagem={`Deseja alterar o status de “${formatarStatus(pedido.status)}” para “${formatarStatus(statusSelecionado)}”?`}
-                conteudoAdicional={(
-                    <label className="pedido-notificar-cliente">
-                        <input
-                            type="checkbox"
-                            checked={notificarCliente}
-                            onChange={(event) => setNotificarCliente(event.target.checked)}
-                            disabled={statusAtualizando}
-                        />
-                        <span>Quero notificar o cliente</span>
-                    </label>
-                )}
             />
 
             <ModalConfirmacao
