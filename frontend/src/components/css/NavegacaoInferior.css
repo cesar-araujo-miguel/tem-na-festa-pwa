@@ -1,0 +1,101 @@
+:root {
+  --altura-nav-inferior: 0px;
+}
+
+.nav-inferior {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --altura-nav-inferior: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  /* Espaço no fim de cada página para o conteúdo não ficar atrás da barra. */
+  #root::after {
+    content: "";
+    display: block;
+    height: var(--altura-nav-inferior);
+  }
+
+  .nav-inferior {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 998;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    height: var(--altura-nav-inferior);
+    padding: 0 6px env(safe-area-inset-bottom);
+    background: #fffbf2;
+    border-top: 1px solid #eadfd3;
+    box-shadow: 0 -4px 16px rgba(66, 47, 36, 0.08);
+  }
+
+  .nav-inferior-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 64px;
+    border: 0;
+    background: transparent;
+    color: #8a7a70;
+    font-size: 11px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-inferior-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 30px;
+    border-radius: 15px;
+    font-size: 22px;
+    transition: background 0.2s;
+  }
+
+  .nav-inferior-item.ativo {
+    color: #422f24;
+    font-weight: 500;
+  }
+
+  .nav-inferior-item.ativo .nav-inferior-icone {
+    background: #f3e3dc;
+  }
+
+  .nav-inferior-item.destaque .nav-inferior-icone {
+    width: 52px;
+    height: 52px;
+    margin-top: -22px;
+    border-radius: 50%;
+    background: #6f432a;
+    color: #fff;
+    font-size: 30px;
+    box-shadow: 0 6px 14px rgba(111, 67, 42, 0.35);
+  }
+
+  .nav-inferior-item.destaque.ativo .nav-inferior-icone {
+    background: #bc5a6c;
+  }
+
+  /* Elementos flutuantes que ficavam colados no rodapé sobem acima da barra. */
+  .btn-lembretes-mobile {
+    bottom: calc(18px + var(--altura-nav-inferior)) !important;
+  }
+
+  .right-content.lembretes-aberto .lembretes-card {
+    bottom: calc(84px + var(--altura-nav-inferior)) !important;
+  }
+}
+
+@media print {
+  .nav-inferior {
+    display: none !important;
+  }
+}

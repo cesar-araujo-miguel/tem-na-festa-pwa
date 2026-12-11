@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import MenuItem from "./MenuItem";
+import NavegacaoInferior from "./NavegacaoInferior";
 
 import "../../css/Menu.css";
 
@@ -156,6 +157,8 @@ function Menu(props) {
           Sair
         </button>
       </aside>
+
+      <NavegacaoInferior active={props.active} onAbrirMenu={() => setIsOpen(true)} />
     </>
   );
 }
