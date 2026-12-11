@@ -1,0 +1,579 @@
+/*
+ * Ajustes de celular (até 768px de largura).
+ *
+ * Fica num arquivo só, carregado depois dos estilos de cada tela, para que
+ * cada bloco abaixo possa ser mantido ou removido sem mexer no resto.
+ * Padrões usados em todas as telas:
+ *   - título da página com 26px e menos espaço em cima e embaixo;
+ *   - o botão "Novo Pedido" do topo some: a barra inferior já tem o "+";
+ *   - números (KPIs) em cartões baixos, com ícone e valor na mesma linha;
+ *   - listas sem cartão por fora (menos borda dupla e mais largura útil);
+ *   - botões de ação com 40px (o mínimo confortável para o dedo).
+ */
+
+@media (max-width: 768px) {
+
+  /* ---------- Títulos de página ---------- */
+
+  .paginaInicial-top h1,
+  .pedidos-header .titulo-pagina,
+  .clientes-content > h1,
+  .produtos-content > h1,
+  .eventos-content > h1,
+  .usuarios-content > h1,
+  .relatorios h1,
+  .novoPedido-top h1 {
+    font-size: 26px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Conteúdo começa logo abaixo do topo (52px). */
+  main.paginaInicial-content,
+  .pedidos-content,
+  .clientes-content,
+  .produtos-content:not(.pedido-detalhes-container),
+  .eventos-content,
+  .usuarios-content,
+  .relatorios,
+  .novoPedido-content {
+    padding-top: 64px !important;
+  }
+
+  div.paginaInicial-layout {
+    padding-top: 0 !important;
+  }
+
+  /* ---------- Visão geral ---------- */
+
+  .paginaInicial-top {
+    margin-bottom: 14px !important;
+  }
+
+  .paginaInicial-top > .botao-adicionar,
+  .pedidos-top > .botao-adicionar {
+    display: none !important;
+  }
+
+  .paginaInicial-grid {
+    gap: 16px !important;
+  }
+
+  .paginaInicial-grid .left-content {
+    gap: 12px;
+  }
+
+  .kpis-grid {
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .kpis-grid .kpi-card {
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    grid-template-areas:
+      "icone titulo valor"
+      "icone sub    sub";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+
+  .kpis-grid .kpi-icon {
+    grid-area: icone;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+  }
+
+  .kpis-grid .kpi-icon ion-icon {
+    font-size: 17px;
+  }
+
+  .kpis-grid .kpi-card h3 {
+    grid-area: titulo;
+    height: auto;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+  }
+
+  .kpis-grid .kpi-card h2 {
+    grid-area: valor;
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .kpis-grid .kpi-card p {
+    grid-area: sub;
+    font-size: 10px;
+  }
+
+  .kpis-grid .kpi-card p:empty,
+  .kpis-grid .kpi-card p.kpi-subtitulo-pagamentos:not(:empty) {
+    min-height: 0;
+  }
+
+  .kpi-card-clickable:hover {
+    transform: none;
+  }
+
+  /* Próximas retiradas: sem cabeçalho escuro de tabela (o conteúdo já se explica). */
+  .retiradas-card {
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .retiradas-card h2 {
+    font-size: 22px !important;
+  }
+
+  .retiradas-tempo {
+    margin-bottom: 8px !important;
+  }
+
+  .retiradas-card .custom-table thead {
+    display: none;
+  }
+
+  .retiradas-card .custom-table tbody tr:not(.section-row) td {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .retiradas-card .custom-table th:nth-child(1),
+  .retiradas-card .custom-table td:nth-child(1) {
+    width: 52px !important;
+  }
+
+  .retiradas-card .section-row td {
+    padding: 6px 0 0 !important;
+  }
+
+  .retiradas-card .section-divider {
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #8a7a70;
+  }
+
+  .retiradas-card .section-divider::before,
+  .retiradas-card .section-divider::after {
+    height: 1px;
+    background: #e5dcd3;
+  }
+
+  /* Nome e status lado a lado: cada pedido ocupa uma linha só. */
+  .retiradas-card .cliente-pedido {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .retiradas-card .cliente-nome {
+    width: auto !important;
+    flex: 1 1 auto;
+  }
+
+  .retiradas-card .status-mobile {
+    width: auto !important;
+    flex: 0 0 auto;
+  }
+
+  /* Botão dos lembretes: menor, para não cobrir a lista. */
+  .btn-lembretes-mobile {
+    width: 46px !important;
+    height: 46px !important;
+    right: 14px !important;
+    bottom: calc(14px + var(--altura-nav-inferior)) !important;
+    z-index: 999 !important; /* abaixo do menu lateral aberto */
+  }
+
+  .right-content.lembretes-aberto ~ .btn-lembretes-mobile {
+    z-index: 1300 !important;
+  }
+
+  .btn-lembretes-mobile ion-icon {
+    font-size: 22px !important;
+  }
+
+  /* ---------- Pedidos ---------- */
+
+  .pedidos-top {
+    margin-bottom: 12px !important;
+  }
+
+  .pedidos-header {
+    gap: 10px !important;
+  }
+
+  .pedidos-resumo {
+    gap: 8px !important;
+  }
+
+  /* Filtros: sem os rótulos "Filtrar"/"Ordenar" (os campos já dizem o que são). */
+  .filtros-card {
+    padding: 10px !important;
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .filtros-card .filtro-label {
+    display: none !important;
+  }
+
+  .filtros-bottom {
+    gap: 8px !important;
+    margin-top: 8px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  .filtros-bottom .ordenacao {
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  .filtros-card select,
+  .filtros-card .filtro-dropdown-botao {
+    height: 38px !important;
+    min-height: 38px !important;
+    font-size: 14px !important;
+  }
+
+  .search-container {
+    height: 40px !important;
+  }
+
+  /* Cartões de pedido: um por linha e mais baixos.
+     Linha 1: número e status · Linha 2: cliente e total · Linha 3: itens, data, prazo. */
+  .lista-pedidos {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .lista-pedidos .pedido-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "topo    topo"
+      "cliente total"
+      "infos   infos"
+      "aviso   aviso";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 4px;
+    min-height: 0 !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .lista-pedidos .pedido-header {
+    grid-area: topo;
+    flex-wrap: nowrap !important;
+    margin: 0 !important;
+  }
+
+  .lista-pedidos .pedido-top-right {
+    flex-wrap: nowrap !important;
+  }
+
+  .lista-pedidos .pedido-campanha {
+    max-width: 120px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lista-pedidos .pedido-cliente {
+    grid-area: cliente;
+    margin: 0 !important;
+    font-size: 18px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lista-pedidos .pedido-infos {
+    grid-area: infos;
+    gap: 4px 14px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+  }
+
+  .lista-pedidos .pedido-aviso-pagamento-card {
+    grid-area: aviso;
+    justify-self: start;
+    margin: 4px 0 0 !important;
+  }
+
+  .lista-pedidos .pedido-footer {
+    grid-area: total;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .lista-pedidos .pedido-footer > span {
+    display: none;
+  }
+
+  .lista-pedidos .pedido-footer strong {
+    font-size: 16px;
+  }
+
+  /* ---------- Clientes, produtos, eventos e usuários ---------- */
+
+  .clientes-content > h1,
+  .produtos-content > h1,
+  .eventos-content > h1,
+  .usuarios-content > h1 {
+    margin-bottom: 12px !important;
+  }
+
+  .clientes-content > .card-padrao,
+  .produtos-content > .card-padrao,
+  .eventos-content > .card-padrao,
+  .usuarios-content > .card-padrao {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .clientes-topo,
+  .produtos-topo,
+  .eventos-topo,
+  .usuarios-topo {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .clientes-topo > .botao-adicionar,
+  .produtos-topo > .botao-adicionar,
+  .eventos-topo > .botao-adicionar,
+  .usuarios-topo > .botao-adicionar {
+    min-height: 42px !important;
+    height: 42px !important;
+    font-size: 15px !important;
+    border-radius: 12px !important;
+  }
+
+  .clientes-topo input,
+  .produtos-topo input,
+  .eventos-topo input,
+  .usuarios-topo input {
+    height: 42px !important;
+  }
+
+  /* Tabelas viram lista: sem a faixa escura de cabeçalho, linhas com fundo claro. */
+  .clientes-tabela-wrapper,
+  .produtos-content .card-padrao,
+  .eventos-content .card-padrao,
+  .usuarios-content .card-padrao {
+    margin-top: 0 !important;
+  }
+
+  .clientes-content .custom-table thead,
+  .produtos-content .custom-table thead,
+  .eventos-content .custom-table thead,
+  .usuarios-content .custom-table thead {
+    display: none;
+  }
+
+  .clientes-content .custom-table,
+  .produtos-content .custom-table,
+  .eventos-content .custom-table,
+  .usuarios-content .custom-table {
+    border-collapse: separate !important;
+    border-spacing: 0 6px !important;
+  }
+
+  .clientes-content .custom-table tbody td,
+  .produtos-content .custom-table tbody td,
+  .eventos-content .custom-table tbody td,
+  .usuarios-content .custom-table tbody td {
+    background: #fffffc;
+    border-top: 1px solid #eadfd3 !important;
+    border-bottom: 1px solid #eadfd3 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    vertical-align: middle !important;
+  }
+
+  .clientes-content .custom-table tbody td:first-child,
+  .produtos-content .custom-table tbody td:first-child,
+  .eventos-content .custom-table tbody td:first-child,
+  .usuarios-content .custom-table tbody td:first-child {
+    border-left: 1px solid #eadfd3 !important;
+    border-radius: 12px 0 0 12px;
+    padding-left: 12px !important;
+  }
+
+  .clientes-content .custom-table tbody td:last-child,
+  .produtos-content .custom-table tbody td:last-child,
+  .eventos-content .custom-table tbody td:last-child,
+  .usuarios-content .custom-table tbody td:last-child {
+    border-right: 1px solid #eadfd3 !important;
+    border-radius: 0 12px 12px 0;
+    padding-right: 8px !important;
+  }
+
+  .cliente-anotacao-preview {
+    display: none !important;
+  }
+
+  .clientes-topo > .botao-adicionar {
+    width: 100% !important;
+  }
+
+  .clientes-content .custom-table tbody td:first-child,
+  .produtos-content .custom-table tbody td:first-child,
+  .eventos-content .custom-table tbody td:first-child,
+  .usuarios-content .custom-table tbody td:first-child {
+    font-size: 15px !important;
+  }
+
+  .cliente-nome-tabela {
+    font-weight: 500;
+  }
+
+  /* Ações das linhas: botões de 36px, mais juntos. */
+  .acoes-cliente,
+  .acoes-produto,
+  .acoes-evento,
+  .acoes-usuario {
+    gap: 6px !important;
+    justify-content: flex-end !important;
+  }
+
+  .custom-table .btn-editar,
+  .custom-table .btn-remover {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+
+  /* ---------- Detalhes do pedido ---------- */
+
+  .pedido-detalhes-container {
+    padding-top: 62px !important;
+  }
+
+  .titulo-detalhe-pedido {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+
+  .pedido-detalhe-header {
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Na hora de atender pelo celular, o que mais se consulta é o que foi pedido e
+     quanto falta pagar: itens e pagamentos sobem para logo depois das datas. */
+  .pedido-grid-layout .itens-pedido-card { order: 1 !important; }
+  .pedido-grid-layout .pagamentos-pedido-card { order: 2 !important; }
+  .pedido-grid-layout .dados-cliente-card { order: 3 !important; }
+  .pedido-grid-layout .informacoes-pedido-card { order: 4 !important; }
+
+  .pedido-grid-layout {
+    gap: 12px !important;
+  }
+
+  .pedido-grid-layout .card-padrao {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .pedido-grid-layout .secao-titulo {
+    font-size: 20px !important;
+  }
+
+  /* Lista de itens sem rolagem própria: rola junto com a página. */
+  .tabela-itens-wrapper {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  /* ---------- Novo pedido ---------- */
+
+  .novoPedido-top {
+    margin-bottom: 12px !important;
+  }
+
+  .novoPedido-top .btn-voltar,
+  .novoPedido-top button {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+  }
+
+  .novoPedido-content .card-padrao,
+  .novoPedido-content section {
+    border-radius: 16px !important;
+  }
+
+  /* ---------- Relatórios ---------- */
+
+  .relatorios .kpis {
+    gap: 8px !important;
+  }
+
+  .relatorios .kpis .kpi-card {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-areas:
+      "icone titulo"
+      "valor valor"
+      "sub   sub";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .relatorios .kpis .kpi-icon {
+    grid-area: icone;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  .relatorios .kpis .kpi-icon ion-icon {
+    font-size: 15px;
+  }
+
+  .relatorios .kpis .kpi-card h3 {
+    grid-area: titulo;
+    height: auto;
+    margin: 0;
+    font-size: 11px;
+  }
+
+  .relatorios .kpis .kpi-card h2 {
+    grid-area: valor;
+    margin: 2px 0 0;
+    font-size: 22px;
+  }
+
+  .relatorios .kpis .kpi-card p {
+    grid-area: sub;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  /* ---------- Paginação ---------- */
+
+  .paginacao {
+    margin-top: 10px !important;
+  }
+}
