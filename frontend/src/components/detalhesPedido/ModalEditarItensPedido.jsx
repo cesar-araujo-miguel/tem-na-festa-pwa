@@ -85,6 +85,7 @@ function ModalEditarItensPedido({ open, itens, descontoPedido = 0, taxaEntrega =
         console.error("Erro ao carregar produtos para o pedido:", error);
         onErro?.("Não foi possível carregar os produtos. Tente novamente mais tarde.");
       });
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- onErro vem do pai e muda a cada render; incluir recarregaria os produtos sem parar
   }, [open, itens, descontoPedido, taxaEntrega]);
 
   function adicionarProdutos(produtosSelecionados) {

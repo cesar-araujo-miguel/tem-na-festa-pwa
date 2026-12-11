@@ -95,6 +95,7 @@ function Produtos() {
 
     useEffect(() => {
         buscarProdutos(busca, paginaAtual);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- buscarProdutos é recriada a cada render; a busca deve rodar só quando os filtros mudam
     }, [busca, paginaAtual, versaoLista]);
 
     function recarregarProdutos() {

@@ -1,8 +1,6 @@
 import Menu from "../shared/menu/Menu";
 import PaginaInicialHeader from "../paginaInicial/PaginaInicialHeader";
-import PaginaInicialTempo from "../paginaInicial/PaginaInicialTempo";
 import KpiSection from "../paginaInicial/KpiSection";
-import CardAlerta from "../paginaInicial/CardAlerta";
 import CardLembrete from "../paginaInicial/CardLembrete";
 import ProximasRetiradas from "../paginaInicial/ProximasRetiradas";
 
@@ -25,7 +23,7 @@ function PaginaInicial() {
 
   const [lembretes, setLembretes] = useState([]);
 
-  const [lembreteSelecionado, setLembreteSelecionado] = useState(null);
+  const [, setLembreteSelecionado] = useState(null);
 
   const [lembretesAbertos, setLembretesAbertos] = useState(false);
 

@@ -158,18 +158,3 @@ export function formatarTelefone(valor) {
 
   return `+${telefone.codigo} ${formatarTelefonePorPais(numeroLocal, telefone.pais)}`;
 }
-
-function agruparNumeroInternacional(numero) {
-  if (numero.length <= 4) return numero;
-  if (numero.length === 5) return `${numero.slice(0, 1)} ${numero.slice(1)}`;
-  if (numero.length === 7) return `${numero.slice(0, 3)} ${numero.slice(3)}`;
-  if (numero.length === 8) return `${numero.slice(0, 4)} ${numero.slice(4)}`;
-  if (numero.length === 10) return `${numero.slice(0, 3)} ${numero.slice(3, 6)} ${numero.slice(6)}`;
-  if (numero.length === 11) return `${numero.slice(0, 3)} ${numero.slice(3, 7)} ${numero.slice(7)}`;
-
-  const grupos = [];
-  for (let indice = 0; indice < numero.length; indice += 3) {
-    grupos.push(numero.slice(indice, indice + 3));
-  }
-  return grupos.join(" ");
-}

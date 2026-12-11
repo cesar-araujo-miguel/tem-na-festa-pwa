@@ -167,6 +167,7 @@ function ProximasRetiradas() {
 
   useEffect(() => {
     buscarProximasRetiradas();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- buscarProximasRetiradas é recriada a cada render; busca só quando o período ou a página mudam
   }, [dias]);
 
   useEffect(() => {

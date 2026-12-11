@@ -29,6 +29,7 @@ function ModalAdicionarPagamento({ open, onClose, onSalvar, metodos, saldoDispon
         setErro("");
         setSalvando(false);
         chaveRef.current = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reinicia o formulário só quando o modal abre
     }, [open]);
 
     useEffect(() => {

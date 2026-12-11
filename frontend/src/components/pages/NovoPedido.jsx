@@ -8,7 +8,8 @@ import ClienteCard from "../novoPedido/ClienteCard";
 
 import DetalhesPedidoCard from "../novoPedido/DetalhesPedidoCard";
 
-import ItensPedidoCard, { calcularAcrescimoItem, calcularPrecoUnitarioFinal } from "../novoPedido/ItensPedidoCard";
+import ItensPedidoCard from "../novoPedido/ItensPedidoCard";
+import { calcularAcrescimoItem, calcularPrecoUnitarioFinal } from "../../utils/calculoItemPedido";
 import ModalEnderecoPedido from "../novoPedido/ModalEnderecoPedido";
 
 import { useNavigate } from "react-router-dom";
@@ -161,6 +162,7 @@ function NovoPedido() {
 
         carregarDados();
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- carrega os dados uma vez ao abrir a tela
     }, []);
 
     useEffect(() => () => limparTimeoutNotificacao(), []);
