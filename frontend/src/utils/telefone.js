@@ -87,6 +87,13 @@ export function formatarTelefonePorPais(valor, paisSigla = "BR") {
 export function separarTelefoneComCodigo(valor) {
   const numeros = String(valor ?? "").replace(/\D/g, "");
   if (!numeros) return { pais: "BR", codigo: "55", numero: "" };
+  // Número brasileiro salvo sem o 55: DDD + 8 dígitos (fixo) ou DDD + 9 + 8 dígitos
+  // (celular). Sem esta checagem, DDDs de 11 a 19 eram lidos como +1 (EUA).
+  // Nos EUA o segundo dígito do código de área nunca é 9, então "1x9..." com 11
+  // dígitos só pode ser celular brasileiro.
+  if (numeros.length === 10 || (numeros.length === 11 && numeros[2] === "9")) {
+    return { pais: "BR", codigo: "55", numero: aplicarMascaraTelefone(numeros) };
+  }
   // Números E.164 dos EUA têm o código 1 mais 10 dígitos nacionais.
   if (numeros.startsWith("1") && numeros.length === 11) {
     return {
