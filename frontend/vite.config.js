@@ -15,7 +15,14 @@ function ioniconsLocal() {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+// `--mode app` gera o build do app Android (Capacitor): sem service worker do
+// PWA (o app já tem tudo dentro dele) e com a API local em SQLite (VITE_MODO=app).
+export default defineConfig(({ mode }) => ({
+  define: mode === 'app' ? { 'import.meta.env.VITE_MODO': JSON.stringify('app') } : {},
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.js'],
+  },
   plugins: [
     ioniconsLocal(),
     react(),
@@ -23,6 +30,7 @@ export default defineConfig({
     // e guarda o "esqueleto" do app em cache. Os dados da API nunca são guardados:
     // pedidos e pagamentos sempre vêm do servidor.
     VitePWA({
+      disable: mode === 'app',
       registerType: 'autoUpdate',
       includeAssets: ['icons/favicon-64.png', 'icons/apple-touch-icon.png'],
       manifest: {
@@ -48,7 +56,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff,woff2}'],
         // ~1.300 SVGs de ícones: entram no cache conforme são usados (regra abaixo).
         globIgnores: ['ionicons/svg/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
@@ -65,18 +73,8 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: { cacheName: 'icones', expiration: { maxEntries: 300 } },
           },
-          {
-            // Fontes vêm do Google Fonts: guarda para abrir rápido e sem rede.
-            urlPattern: ({ url }) => ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname),
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'cdn',
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
         ],
       },
     }),
   ],
-})
+}))

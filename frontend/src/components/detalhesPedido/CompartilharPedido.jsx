@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { notificar } from "../../utils/notificacoes";
 import { numeroWhatsApp } from "../../utils/compartilharPedido";
+import { APP_NATIVO, abrirLinkExterno, compartilharArquivoNativo, compartilharTextoNativo } from "../../utils/compartilharNativo";
 
 /*
  * Botão "Compartilhar" dos detalhes do pedido.
@@ -20,11 +21,11 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
     // A imagem só vale para o pedido como estava quando foi gerada.
     const imagemAtual = imagem && textoDaImagem === texto ? imagem : null;
     const arquivo = imagemAtual ? new File([imagemAtual], nomeArquivo, { type: "image/png" }) : null;
-    const podeCompartilharImagem = Boolean(arquivo)
-        && typeof navigator.share === "function"
+    const podeCompartilharImagem = Boolean(arquivo) && (APP_NATIVO || (typeof navigator.share === "function"
         && typeof navigator.canShare === "function"
-        && navigator.canShare({ files: [arquivo] });
-    const podeCopiarImagem = Boolean(navigator.clipboard?.write) && typeof window.ClipboardItem === "function";
+        && navigator.canShare({ files: [arquivo] })));
+    const podeCompartilharTexto = APP_NATIVO || typeof navigator.share === "function";
+    const podeCopiarImagem = !APP_NATIVO && Boolean(navigator.clipboard?.write) && typeof window.ClipboardItem === "function";
 
     useEffect(() => {
         if (!aberto) return undefined;
@@ -62,6 +63,10 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
     async function compartilharImagem() {
         setAberto(false);
         try {
+            if (APP_NATIVO) {
+                await compartilharArquivoNativo(imagemAtual, nomeArquivo, titulo);
+                return;
+            }
             await navigator.share({ files: [arquivo], title: titulo });
         } catch (error) {
             if (error?.name !== "AbortError") {
@@ -74,6 +79,10 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
     async function compartilharTexto() {
         setAberto(false);
         try {
+            if (APP_NATIVO) {
+                await compartilharTextoNativo(titulo, texto);
+                return;
+            }
             await navigator.share({ title: titulo, text: texto });
         } catch (error) {
             if (error?.name !== "AbortError") {
@@ -108,7 +117,7 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
 
     function abrirWhatsApp() {
         setAberto(false);
-        window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+        abrirLinkExterno(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`);
     }
 
     async function copiarTexto() {
@@ -155,7 +164,7 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
                             Copiar imagem
                         </button>
                     )}
-                    {imagemAtual && (
+                    {imagemAtual && !APP_NATIVO && (
                         <button type="button" role="menuitem" onClick={baixarImagem}>
                             <ion-icon name="download-outline"></ion-icon>
                             Baixar imagem
@@ -167,7 +176,7 @@ function CompartilharPedido({ titulo, texto, telefoneCliente, nomeArquivo, gerar
                             WhatsApp do cliente (texto)
                         </button>
                     )}
-                    {typeof navigator.share === "function" && (
+                    {podeCompartilharTexto && (
                         <button type="button" role="menuitem" onClick={compartilharTexto}>
                             <ion-icon name="share-outline"></ion-icon>
                             Compartilhar texto

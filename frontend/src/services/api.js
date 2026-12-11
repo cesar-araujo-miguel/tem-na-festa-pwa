@@ -1,18 +1,29 @@
 import axios from "axios";
+import { MODO_APP } from "../config/modo";
 
 const apiUrlConfigurada = String(import.meta.env.VITE_API_URL || "").trim();
 const apiBaseURL = apiUrlConfigurada || "/api/v1";
 
 export const api = axios.create({
     baseURL: apiBaseURL,
-    withCredentials: true
+    withCredentials: true,
+    // No app, cada requisição é atendida dentro do celular (SQLite), sem rede.
+    ...(MODO_APP ? { adapter: adaptadorDoApp } : {}),
 });
+
+async function adaptadorDoApp(config) {
+    const [{ criarAdaptadorLocal }, { obterServidorLocal }] = await Promise.all([
+        import("../local/adaptadorAxios"),
+        import("../local/iniciar"),
+    ]);
+    return criarAdaptadorLocal(obterServidorLocal)(config);
+}
 
 api.interceptors.request.use((config) => {
     // No Vite, chamadas relativas vão para o próprio servidor de desenvolvimento.
     // Como ele não encaminha /api, avisamos da configuração ausente antes de gerar
     // um 404 enganoso da aplicação frontend. Em produção, o caminho relativo usa Nginx.
-    if (import.meta.env.DEV && !apiUrlConfigurada) {
+    if (import.meta.env.DEV && !apiUrlConfigurada && !MODO_APP) {
         const erro = new Error("A URL do backend não está configurada. Defina VITE_API_URL para conectar ao servidor.");
         erro.name = "ApiUrlNaoConfiguradaError";
         erro.isApiUnavailable = true;

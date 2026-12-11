@@ -1,0 +1,8 @@
+{
+  "appId": "br.com.temnafesta.app",
+  "appName": "Tem Na Festa",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#FFFBF2"
+  }
+}

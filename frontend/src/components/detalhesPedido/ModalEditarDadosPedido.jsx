@@ -3,6 +3,7 @@ import Modal from "../shared/modal/Modal";
 import FiltroDropdown from "../pedidos/FiltroDropdown";
 import CampoEnderecoPesquisavel from "../clientes/CampoEnderecoPesquisavel";
 import { aplicarMascaraCep, normalizarCep } from "../../utils/cep";
+import { OPCOES_ESTADO } from "../../utils/estados";
 
 function normalizarTexto(valor = "") {
   return String(valor).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
@@ -33,22 +34,11 @@ function ModalEditarDadosPedido({ open, pedido, enderecoPadrao, eventos = [], er
   const [enderecosEncontrados, setEnderecosEncontrados] = useState([]);
   const [erroCep, setErroCep] = useState("");
   const [erroRua, setErroRua] = useState("");
-  const [opcoesEstado, setOpcoesEstado] = useState([]);
+  const opcoesEstado = OPCOES_ESTADO;
   const [opcoesCidade, setOpcoesCidade] = useState([]);
   const buscaAtual = useRef(0);
   const buscaRuaTimer = useRef(null);
   const enderecoOriginal = useRef(null);
-
-  useEffect(() => {
-    fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
-      .then((resposta) => resposta.json())
-      .then((estados) => setOpcoesEstado(estados.map((estado) => ({
-        nome: `${estado.sigla} — ${estado.nome}`,
-        valor: estado.sigla,
-        id: estado.id,
-      }))))
-      .catch(() => setOpcoesEstado([]));
-  }, []);
 
   useEffect(() => {
     const estado = opcoesEstado.find((opcao) => opcao.valor === (form.estado || "SP"));

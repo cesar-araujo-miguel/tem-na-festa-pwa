@@ -11,6 +11,7 @@ import { api } from "../../../services/api";
 import { buscarUsuarioAtual, limparUsuarioAtualEmCache, obterUsuarioAtualEmCache } from "../../../services/usuarioAtual";
 import { notificar } from "../../../utils/notificacoes";
 import { mensagemErroApi } from "../../../utils/mensagemErroApi";
+import { MODO_APP } from "../../../config/modo";
 
 import cupcakeIcon from "../../../assets/cupcake-svgrepo-com.svg";
 import campanhaIcon from "../../../assets/logo-campanha.png";
@@ -300,6 +301,15 @@ function Menu(props) {
                 text="Meu perfil"
                 active={props.active === "meuPerfil"}
                 onClick={() => handleNavigate("/meu-perfil")}
+              />
+            )}
+
+            {MODO_APP && (
+              <MenuItem
+                icon="cloud-upload-outline"
+                text="Backup"
+                active={props.active === "backup"}
+                onClick={() => handleNavigate("/backup")}
               />
             )}
           </nav>

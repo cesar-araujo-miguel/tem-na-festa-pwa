@@ -4,6 +4,7 @@ import { formatarTelefonePorPais, normalizarTelefoneParaApi, separarTelefoneComC
 import { aplicarMascaraCep, normalizarCep } from "../../utils/cep";
 import CampoEnderecoPesquisavel from "./CampoEnderecoPesquisavel";
 import CampoTelefone from "./CampoTelefone";
+import { OPCOES_ESTADO } from "../../utils/estados";
 
 function normalizarTexto(valor = "") {
     return String(valor).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
@@ -21,7 +22,7 @@ function ModalEditarCliente(props) {
     const buscaRuaTimer = useRef(null);
     const formRef = useRef(null);
     const [etapa, setEtapa] = useState(1);
-    const [opcoesEstado, setOpcoesEstado] = useState([]);
+    const opcoesEstado = OPCOES_ESTADO;
     const [opcoesCidade, setOpcoesCidade] = useState([]);
 
     const [clienteEditado, setClienteEditado] = useState({
@@ -40,13 +41,6 @@ function ModalEditarCliente(props) {
         cidade: "",
         estado: "",
     });
-
-    useEffect(() => {
-        fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
-            .then((resposta) => resposta.json())
-            .then((estados) => setOpcoesEstado(estados.map((estado) => ({ nome: `${estado.sigla} — ${estado.nome}`, valor: estado.sigla, id: estado.id }))))
-            .catch(() => setOpcoesEstado([]));
-    }, []);
 
     useEffect(() => {
         const uf = clienteEditado.estado || "SP";

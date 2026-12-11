@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 
 import "../css/PaginaInicial.css";
+import AvisoBackup from "../shared/AvisoBackup";
 
 function PaginaInicial() {
   const navigate = useNavigate();
@@ -169,6 +170,8 @@ function PaginaInicial() {
       <main className="paginaInicial-content">
 
         <PaginaInicialHeader />
+
+        <AvisoBackup />
 
         <div
           className="paginaInicial-grid"
