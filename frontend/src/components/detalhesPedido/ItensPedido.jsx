@@ -1,3 +1,5 @@
+const moeda = (valor) => Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
 function ItensPedido({ itens, total, taxaEntrega = 0, descontoPedido = 0, totalAntesDesconto = 0, onEditar, mensagemBloqueio, unidadeAjuste = "R$", onAlterarUnidadeAjuste }) {
 
   function formatarAjuste(item) {
@@ -79,16 +81,16 @@ function ItensPedido({ itens, total, taxaEntrega = 0, descontoPedido = 0, totalA
               const variacao = temVariacoes && produtosExibidos.has(idProduto);
               produtosExibidos.add(idProduto);
               return (
-              <tr key={item.id} className={temVariacoes ? `item-pedido-grupo-observacao ${variacao ? "item-pedido-variacao-observacao" : "item-pedido-observacao-principal"}` : ""}>
-                <td>
+              <tr key={item.id} className={`item-pedido-linha${temVariacoes ? ` item-pedido-grupo-observacao ${variacao ? "item-pedido-variacao-observacao" : "item-pedido-observacao-principal"}` : ""}`}>
+                <td className="item-col-produto">
                   <span className="produto-item-detalhe-nome">{item.produto}</span>
                   {variacao && <span className="item-pedido-variacao-tag">Outra observação do mesmo produto</span>}
                   {item.descricao?.trim() && <span className="produto-item-detalhe-descricao">{item.descricao}</span>}
                 </td>
-                <td>{item.observacaoItem || "—"}</td>
-                <td className="text-center">{item.qtd}</td>
-                <td className="text-right">R${item.precoUnitario.toFixed(2)}</td>
-                <td>
+                <td className={`item-col-obs${item.observacaoItem ? "" : " vazio"}`}>{item.observacaoItem || "—"}</td>
+                <td className="text-center item-col-qtd">{item.qtd}</td>
+                <td className="text-right item-col-preco">{moeda(item.precoUnitario)}</td>
+                <td className={`item-col-ajuste${Number(item.acrescimo || 0) === 0 ? " vazio" : ""}`}>
                   {(() => {
                     const ajuste = formatarAjuste(item);
                     return ajuste ? (
@@ -99,17 +101,17 @@ function ItensPedido({ itens, total, taxaEntrega = 0, descontoPedido = 0, totalA
                     ) : "R$ 0,00";
                   })()}
                 </td>
-                <td className="text-right">R${item.subtotal.toFixed(2)}</td>
+                <td className="text-right item-col-subtotal">{moeda(item.subtotal)}</td>
               </tr>
               );
             })}
             <tr className="linha-total total-itens-linha-desktop">
               <td colSpan="5"><strong>Total dos itens</strong></td>
-              <td className="text-right"><strong>R${total.toFixed(2)}</strong></td>
+              <td className="text-right"><strong>{moeda(total)}</strong></td>
             </tr>
             <tr className="linha-total total-itens-linha-mobile">
               <td><strong>Total dos itens</strong></td>
-              <td className="text-right"><strong>R${total.toFixed(2)}</strong></td>
+              <td className="text-right"><strong>{moeda(total)}</strong></td>
             </tr>
             <tr className="linha-total total-itens-linha-desktop">
               <td colSpan="5"><strong>Taxa de entrega</strong></td>

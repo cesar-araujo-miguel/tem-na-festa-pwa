@@ -502,6 +502,110 @@
     overflow-y: visible !important;
   }
 
+  /* Cada item em até 3 linhas curtas:
+       Brigadeiro de Ninho .............. R$12.00
+       4 × R$3.00
+       Obs.: sem açúcar · Acréscimo +R$ 2,00   (só quando existem)
+     Sem os rótulos em caixa alta repetidos em todo item. */
+  .tabela-itens-pedido tbody tr.item-pedido-linha {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "nome   nome   subtotal"
+      "qtd    preco  preco"
+      "obs    obs    obs"
+      "ajuste ajuste ajuste" !important;
+    align-items: baseline !important;
+    column-gap: 6px !important;
+    row-gap: 2px !important;
+    padding: 10px 12px !important;
+  }
+
+  .tabela-itens-pedido tbody tr.item-pedido-linha td {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+
+  .tabela-itens-pedido tbody tr.item-pedido-linha td::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .tabela-itens-pedido tbody tr.item-pedido-linha td.vazio {
+    display: none !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-produto { grid-area: nome !important; }
+
+  .tabela-itens-pedido tr.item-pedido-linha .produto-item-detalhe-nome {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .produto-item-detalhe-descricao {
+    display: none !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-subtotal {
+    grid-area: subtotal !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-align: right !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-qtd,
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-preco {
+    color: #756b67 !important;
+    font-size: 13px !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-qtd { grid-area: qtd !important; }
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-qtd::after { content: " ×"; }
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-preco { grid-area: preco !important; }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-obs {
+    grid-area: obs !important;
+    font-size: 12px !important;
+    color: #594133 !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-obs::after {
+    content: none;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-obs:not(.vazio)::before {
+    content: "Obs.: " !important;
+    display: inline !important;
+    font-weight: 600;
+    margin: 0 !important;
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #594133 !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-col-ajuste {
+    grid-area: ajuste !important;
+    font-size: 12px !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .ajuste-pedido-valor {
+    display: inline-flex !important;
+    gap: 4px;
+    font-size: 12px !important;
+  }
+
+  .tabela-itens-pedido tr.item-pedido-linha .item-pedido-variacao-tag {
+    display: block;
+    font-size: 11px;
+  }
+
   /* ---------- Novo pedido ---------- */
 
   .novoPedido-top {
