@@ -1,3 +1,5 @@
+-- Os arquivos são UTF-8: sem isto o cliente mysql da imagem Docker grava acentos errados.
+SET NAMES utf8mb4;
 -- Massa demonstrativa para desenvolvimento, testes e coleta de tendências.
 -- Execute depois do schema somente nos bancos de desenvolvimento/teste. O seed
 -- cria 27 produtos ativos, três inativos, um excluído, 30 clientes, 120 pedidos,

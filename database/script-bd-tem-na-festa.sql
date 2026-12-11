@@ -1,3 +1,5 @@
+-- Os arquivos são UTF-8: sem isto o cliente mysql da imagem Docker grava acentos errados.
+SET NAMES utf8mb4;
 -- DROP DATABASE IF EXISTS tem_na_festa;
 -- CREATE DATABASE IF NOT EXISTS tem_na_festa;
 USE tem_na_festa;

@@ -37,10 +37,12 @@ services:
       DB_USER: ${DB_USER:-tnf}
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
-      JPA_DDL_AUTO: validate
       APP_COOKIE_SECURE: ${COOKIE_SECURE:-false}
       APP_JWT_COOKIE_SECURE: ${COOKIE_SECURE:-false}
       APP_CORS_ALLOWED_ORIGINS: ${URL_PUBLICA:-http://localhost:8080}
+      ADMIN_NOME: ${ADMIN_NOME:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
       TZ: America/Sao_Paulo
       JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m
 
