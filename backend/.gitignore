@@ -1,0 +1,16 @@
+# A linha abaixo determina que o diretório node_modules não será enviado ao repositório remoto
+node_modules
+package-lock.json
+.env
+.env.dev
+.DS_Store
+
+.github
+
+temnafesta/target/
+tem-na-festa/target
+target/
+.idea/
+
+git add .
+git commit -m "Refatora estrutura do projeto e remove arquivos desnecessários (.idea)"
