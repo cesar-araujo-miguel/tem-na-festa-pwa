@@ -2,6 +2,8 @@
 
 Backend do sistema Tem Na Festa, responsável pela gestão de clientes, eventos, produtos, pedidos, pagamentos, usuários, lembretes e relatórios da operação.
 
+> Para subir o sistema inteiro (banco, backend, frontend e backup) com Docker, siga o [README da raiz do monorepo](../README.md). Este arquivo cobre só o backend rodando sozinho, para desenvolvimento.
+
 ---
 
 # Visão Geral
@@ -13,7 +15,6 @@ O backend oferece:
 - Autenticação via JWT
 - Persistência em MySQL
 - Documentação interativa com Swagger/OpenAPI
-- Integração com RabbitMQ para processamento assíncrono
 
 ---
 
@@ -26,7 +27,6 @@ O backend oferece:
 - Spring Security
 - JWT (JSON Web Token)
 - MySQL
-- RabbitMQ
 - Swagger / OpenAPI
 - Maven
 - Docker
@@ -54,17 +54,14 @@ O backend oferece:
 # Estrutura do Projeto
 
 ```text
-TEM-NA-FESTA-backend/
+backend/
 ├── .env.example
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile
-├── docker-compose.yml
-├── HELP.md
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
-├── settings.xml
 ├── src/
 │   ├── main/
 │   │   ├── java/
@@ -79,8 +76,7 @@ TEM-NA-FESTA-backend/
 │   │       └── db/
 │   └── test/
 │       └── java/
-├── README.md
-└── target/
+└── README.md
 ```
 
 ---
@@ -92,7 +88,6 @@ Antes de iniciar o projeto, certifique-se de ter instalado:
 - JDK 21+
 - Maven 3.9+
 - MySQL 8+
-- RabbitMQ
 - Docker e Docker Compose (opcional)
 - Git
 
@@ -128,8 +123,8 @@ PORT=8080
 ## 1. Clone o repositório
 
 ```bash
-git clone https://github.com/pedrorico79/TEM-NA-FESTA-backend.git
-cd TEM-NA-FESTA-backend
+git clone https://github.com/cesar-araujo-miguel/tem-na-festa-pwa.git
+cd tem-na-festa-pwa/backend
 ```
 
 ## 2. Configure as variáveis de ambiente
@@ -180,17 +175,7 @@ http://localhost:8080
 
 # Executando com Docker
 
-O projeto inclui um `docker-compose.yml` para subir a aplicação em container.
-
-```bash
-docker compose up --build
-```
-
-Ou, em versões antigas do Docker:
-
-```bash
-docker-compose up --build
-```
+O `compose.yml` fica na raiz do monorepo e sobe o banco, o backend, o frontend e o backup juntos. Veja o passo a passo no [README da raiz](../README.md).
 
 ---
 
@@ -259,6 +244,9 @@ Além disso, a aplicação permite acesso público apenas para:
 | DB_PASSWORD | Senha do banco |
 | JWT_SECRET | Chave secreta para geração dos tokens JWT |
 | PORT | Porta da aplicação |
+| ADMIN_NOME, ADMIN_EMAIL, ADMIN_SENHA | Primeiro administrador, criado na subida se o e-mail ainda não existir |
+| APP_COOKIE_SECURE, APP_JWT_COOKIE_SECURE | `true` quando o acesso for por HTTPS |
+| APP_CORS_ALLOWED_ORIGINS | Endereços liberados no CORS, separados por vírgula |
 | JPA_DDL_AUTO | Estratégia de atualização do schema |
 | JPA_SHOW_SQL | Habilitação de logs SQL |
 | LOGIN_MAX_POR_CONTA | Falhas de login por conta (mesmo e-mail e IP) antes do bloqueio; padrão 5, zero desliga |
