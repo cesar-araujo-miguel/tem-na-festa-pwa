@@ -1,0 +1,66 @@
+/*
+ * Proposta B — "Caloroso"
+ * Menu e topo em chocolate, conteúdo em creme, cartões com faixa de cor
+ * napolitano no topo, status em tons pastel napolitano, cantos de 16px.
+ */
+:root {
+  --chocolate: #422f24;
+  --chocolate-escuro: #2f2018;
+  --chocolate-medio: #6f432a;
+  --morango: #bc5a6c;
+  --morango-claro: #e58a9b;
+  --baunilha: #f3dcb8;
+  --creme: #fffbf2;
+}
+
+html, body,
+.paginaInicial-layout, .pedidos-layout, .clientes-layout, .produtos-layout,
+.eventos-layout, .relatorios-layout, .usuarios-layout, .novoPedido-layout {
+  background: #fbf5ea !important;
+}
+
+.menu { background: linear-gradient(180deg, var(--chocolate) 0%, var(--chocolate-escuro) 100%) !important; }
+.menu-logo span { color: var(--baunilha) !important; opacity: 1 !important; font-size: 13px !important; letter-spacing: .6px; text-transform: uppercase; }
+.menu-item, .logout-button { height: 46px !important; font-size: 15px !important; border-radius: 12px !important; color: #f1e3d6 !important; }
+.menu-item.active, .menu-item.active:hover {
+  background: rgba(255, 255, 255, .1) !important;
+  color: #fff !important;
+  box-shadow: inset 4px 0 0 var(--morango-claro);
+  font-weight: 500 !important;
+}
+.mobile-header { background: linear-gradient(90deg, var(--chocolate), var(--chocolate-escuro)) !important; }
+
+.paginaInicial-top h1, .titulo-pagina, .clientes-content > h1, .produtos-content > h1,
+.eventos-content > h1, .usuarios-content > h1, .relatorios h1, .titulo-detalhe-pedido {
+  color: var(--chocolate) !important;
+}
+
+/* Cartões com faixa napolitano */
+.kpi-card, .retiradas-card, .lembretes-card, .card-padrao, .filtros-card, .pedido-card, .pedido-resumo-item {
+  background: var(--creme) !important;
+  border: 1px solid #eadac6 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 3px 10px rgba(66, 47, 36, .07) !important;
+}
+.retiradas-card, .lembretes-card, .card-padrao { border-top: 5px solid var(--chocolate-medio) !important; }
+.kpis-grid .kpi-card:nth-child(1), .kpis .kpi-card:nth-child(1) { border-top: 5px solid var(--chocolate-medio) !important; }
+.kpis-grid .kpi-card:nth-child(2), .kpis .kpi-card:nth-child(2) { border-top: 5px solid var(--morango-claro) !important; }
+.kpis-grid .kpi-card:nth-child(3), .kpis .kpi-card:nth-child(3) { border-top: 5px solid var(--baunilha) !important; }
+.kpis-grid .kpi-card:nth-child(4), .kpis .kpi-card:nth-child(4) { border-top: 5px solid var(--morango) !important; }
+.lembretes-card { border-top-color: var(--morango) !important; }
+.pedido-card { border-left: 4px solid var(--baunilha) !important; }
+
+/* Status em pastel napolitano */
+.status.aguardandoSinal, .pedido-status.aguardandoSinal { background: #f9dfe4 !important; border-color: #eeb2bd !important; color: #8e3446 !important; }
+.status.confirmado, .pedido-status.confirmado { background: #f3e5cf !important; border-color: #e2c79c !important; color: #6b4a1f !important; }
+.status.emProducao, .pedido-status.producao { background: #fbefd5 !important; border-color: #f0d49a !important; color: #7a5410 !important; }
+.status.pronto, .pedido-status.pronto { background: #e6efe0 !important; border-color: #bdd3ae !important; color: #3d5a2a !important; }
+.status.entregue, .pedido-status.entregue { background: #e8dfd6 !important; color: #5b4638 !important; }
+
+.custom-table th { background: var(--chocolate) !important; }
+.custom-table th:first-child { border-radius: 12px 0 0 12px !important; }
+.custom-table th:last-child { border-radius: 0 12px 12px 0 !important; }
+
+.botao-adicionar, .primary-button { background: var(--morango) !important; border-radius: 12px !important; }
+.nav-inferior { background: var(--creme) !important; }
+.nav-inferior-item.destaque .nav-inferior-icone { background: var(--morango) !important; }
