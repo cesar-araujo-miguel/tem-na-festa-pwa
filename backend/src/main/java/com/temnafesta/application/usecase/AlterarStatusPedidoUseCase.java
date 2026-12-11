@@ -10,7 +10,6 @@ import com.temnafesta.domain.ports.out.repository.ClienteRepositoryPort;
 import com.temnafesta.domain.vo.StatusProducaoEnum;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
@@ -59,7 +58,6 @@ public class AlterarStatusPedidoUseCase {
                 : com.temnafesta.domain.time.RelogioNegocio.sistema();
     }
 
-    @CacheEvict(cacheNames = {"pedidos-resumo", "pedidos-atrasados-kpi", "pedidos-entregues-pendentes-kpi"}, allEntries = true)
     @Transactional
     public Pedido executar(Long pedidoId, StatusProducaoEnum novoStatus, Long usuarioLogadoId, String observacao) {
 
@@ -82,7 +80,7 @@ public class AlterarStatusPedidoUseCase {
 
     /**
      * Tenta publicar a notificação depois que a transação de status já foi concluída.
-     * Uma falha ao consultar o cliente ou ao publicar no RabbitMQ não desfaz o status.
+     * Uma falha ao consultar o cliente ou ao publicar a notificação não desfaz o status.
      */
     public boolean notificarCliente(Pedido pedido) {
         if (pedido == null || pedido.getStatusProducao() == null

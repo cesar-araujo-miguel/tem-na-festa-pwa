@@ -12,7 +12,7 @@ import com.temnafesta.domain.vo.StatusProducaoEnum;
 import com.temnafesta.infrastructure.security.user.UsuarioAutenticado;
 import com.temnafesta.presentation.dto.*;
 import com.temnafesta.presentation.mapper.PedidoPresentationMapper;
-import com.temnafesta.presentation.service.PedidoKpiCacheService;
+import com.temnafesta.presentation.service.PedidoKpiService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -46,7 +46,7 @@ public class PedidoController {
     private final ListarHistoricoStatusPedidoUseCase listarHistoricoStatusPedidoUseCase;
     private final ListaPedidosPorSemanaUseCase listaPedidosPorSemanaUseCase;
     private final PedidoPresentationMapper mapper;
-    private final PedidoKpiCacheService pedidoKpiCacheService;
+    private final PedidoKpiService pedidoKpiService;
 
 
     @PostMapping
@@ -155,11 +155,11 @@ public class PedidoController {
         boolean semStatus = status == null || status.isEmpty();
 
         if (consultaKpi && atrasados && !pagamentoPendente && semStatus) {
-            return ResponseEntity.ok(pedidoKpiCacheService.atrasados().toPage());
+            return ResponseEntity.ok(pedidoKpiService.atrasados());
         }
         if (consultaKpi && !atrasados && pagamentoPendente && !semStatus
                 && status.stream().allMatch(StatusProducaoEnum.ENTREGUE::equals)) {
-            return ResponseEntity.ok(pedidoKpiCacheService.entreguesComPagamentoPendente().toPage());
+            return ResponseEntity.ok(pedidoKpiService.entreguesComPagamentoPendente());
         }
 
         Page<Pedido> pedidos = listarPedidosUseCase.executarComFiltros(

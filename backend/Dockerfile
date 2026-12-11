@@ -33,6 +33,6 @@ EXPOSE 8080
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -q -O- http://localhost:8080/actuator/health || exit 1
+  CMD wget -q -O- http://localhost:8080/api/v1/health || exit 1
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

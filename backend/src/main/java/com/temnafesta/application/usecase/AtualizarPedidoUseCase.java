@@ -8,7 +8,6 @@ import com.temnafesta.domain.model.Pedido;
 import com.temnafesta.domain.model.Produto;
 import com.temnafesta.domain.ports.out.repository.PedidoRepositoryPort;
 import com.temnafesta.domain.ports.out.repository.ProdutoRepositoryPort;
-import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
@@ -26,7 +25,6 @@ public class AtualizarPedidoUseCase {
         this.produtoRepositoryPort = produtoRepositoryPort;
     }
 
-    @CacheEvict(cacheNames = {"pedidos-resumo", "pedidos-atrasados-kpi", "pedidos-entregues-pendentes-kpi"}, allEntries = true)
     @Transactional
     public Pedido executar(AtualizarPedidoCommand command) {
         Pedido pedido = pedidoRepositoryPort.buscarPorId(command.pedidoId())
