@@ -1,0 +1,88 @@
+# Tem Na Festa: tudo numa máquina só (VPS barata ou PC da confeitaria).
+#   cp .env.example .env   # e preencha as senhas
+#   docker compose up -d --build
+# Acesso local: http://localhost:${PORTA_WEB:-8080}
+# HTTPS pela internet (celular fora da loja): docker compose --profile tunnel up -d
+name: tem-na-festa
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: tem_na_festa
+      MYSQL_USER: ${DB_USER:-tnf}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?defina DB_ROOT_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - db_data:/var/lib/mysql
+      # Só roda na primeira subida (volume vazio): estrutura + perfis + métodos de pagamento.
+      - ./database/script-bd-tem-na-festa.sql:/docker-entrypoint-initdb.d/01-estrutura.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/tem_na_festa?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo
+      DB_USER: ${DB_USER:-tnf}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      JPA_DDL_AUTO: validate
+      APP_COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      APP_JWT_COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      APP_CORS_ALLOWED_ORIGINS: ${URL_PUBLICA:-http://localhost:8080}
+      TZ: America/Sao_Paulo
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx384m
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api/v1
+        VITE_CNPJ: ${CNPJ:-}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${PORTA_WEB:-8080}:80"
+
+  # Backup diário do banco em ./backups (mantém os últimos 14 dias).
+  # Copie essa pasta para fora da máquina (Google Drive, pendrive) de tempos em tempos.
+  backup:
+    image: mysql:8.4
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_PWD: ${DB_ROOT_PASSWORD}
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup-loop.sh:/backup-loop.sh:ro
+    entrypoint: ["sh", "/backup-loop.sh"]
+
+  # Opcional: HTTPS público sem abrir portas, pelo Cloudflare Tunnel.
+  # Crie o túnel no painel da Cloudflare apontando para http://web:80 e cole o token no .env.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    depends_on:
+      - web
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?defina CLOUDFLARE_TUNNEL_TOKEN no .env}
+
+volumes:
+  db_data:

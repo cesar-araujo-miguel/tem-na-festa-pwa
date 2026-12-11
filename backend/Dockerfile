@@ -3,9 +3,6 @@ FROM maven:3.9.6-eclipse-temurin-21 AS build
 
 WORKDIR /build
 
-# Use faster Maven mirror (Aliyun para Brazil)
-COPY settings.xml /usr/share/maven/conf/settings.xml
-
 # Cache Maven dependencies (não recopia se não mudar pom.xml)
 COPY pom.xml .
 RUN mvn dependency:go-offline -B -q

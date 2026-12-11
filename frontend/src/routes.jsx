@@ -4,7 +4,6 @@ import NovoPedido from "./components/pages/NovoPedido";
 import PaginaInicial from "./components/pages/PaginaInicial";
 import Pedidos from "./components/pages/Pedidos";
 import Produtos from "./components/pages/Produtos";
-import Relatorios from "./components/pages/Relatorios";
 import Clientes from "./components/pages/Clientes";
 import Eventos from "./components/pages/Eventos";
 import Usuarios from "./components/pages/Usuarios";
@@ -13,6 +12,7 @@ import DetalhesPedido from "./components/pages/DetalhesPedido";
 
 import RotaLogin from "./RotaLogin";
 import RotaProtegida from "./RotaProtegida";
+import Relatorios from "./components/pages/RelatoriosSobDemanda";
 
 export const routes = createBrowserRouter([
   {

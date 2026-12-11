@@ -1,12 +1,12 @@
 # Stage 1: Build
-FROM node:20-alpine AS build
-# Valores embutidos no JavaScript pelo Vite no build; o workflow de deploy passa
-# cada um como --build-arg, vindo das variáveis do repositório (07, seção 4.4).
+FROM node:22-alpine AS build
+# Valores embutidos no JavaScript pelo Vite no build; o compose da raiz passa
+# cada um como build arg (VITE_API_URL=/api/v1 e o CNPJ do .env).
 ARG VITE_CNPJ
 ARG VITE_API_URL
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 RUN npm run build
 
