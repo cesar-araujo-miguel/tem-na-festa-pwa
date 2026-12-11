@@ -1,0 +1,82 @@
+.backup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 640px;
+}
+
+.backup-topo h1 {
+    margin: 0 0 0.5rem;
+}
+
+.backup-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: var(--raio-card, 16px);
+    background: var(--cor-superficie, #fff);
+    box-shadow: var(--sombra-card, 0 2px 10px rgba(66, 47, 36, 0.08));
+}
+
+.backup-secao h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.backup-secao p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.backup-ultimo {
+    font-weight: 600;
+}
+
+.backup-arquivo {
+    display: none;
+}
+
+.backup-perigo {
+    background: #b3261e !important;
+}
+
+.backup-sem-menu {
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.backup-aviso {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: #fff4d6;
+    color: #5c4300;
+    border: 1px solid #f0d58a;
+}
+
+.backup-aviso button {
+    flex-shrink: 0;
+}
+
+.primeiro-acesso-texto {
+    margin: 0 0 0.5rem;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.primeiro-acesso-restaurar {
+    margin-top: 0.75rem;
+    background: none;
+    border: none;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+}

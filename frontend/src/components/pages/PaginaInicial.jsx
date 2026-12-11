@@ -1,8 +1,6 @@
 import Menu from "../shared/menu/Menu";
 import PaginaInicialHeader from "../paginaInicial/PaginaInicialHeader";
-import PaginaInicialTempo from "../paginaInicial/PaginaInicialTempo";
 import KpiSection from "../paginaInicial/KpiSection";
-import CardAlerta from "../paginaInicial/CardAlerta";
 import CardLembrete from "../paginaInicial/CardLembrete";
 import ProximasRetiradas from "../paginaInicial/ProximasRetiradas";
 
@@ -11,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 
 import "../css/PaginaInicial.css";
+import AvisoBackup from "../shared/AvisoBackup";
 
 function PaginaInicial() {
   const navigate = useNavigate();
@@ -25,7 +24,7 @@ function PaginaInicial() {
 
   const [lembretes, setLembretes] = useState([]);
 
-  const [lembreteSelecionado, setLembreteSelecionado] = useState(null);
+  const [, setLembreteSelecionado] = useState(null);
 
   const [lembretesAbertos, setLembretesAbertos] = useState(false);
 
@@ -171,6 +170,8 @@ function PaginaInicial() {
       <main className="paginaInicial-content">
 
         <PaginaInicialHeader />
+
+        <AvisoBackup />
 
         <div
           className="paginaInicial-grid"

@@ -4,6 +4,7 @@ Sistema interno de gestão de pedidos da confeitaria Tem Na Festa: pedidos sob
 encomenda, clientes, produtos, eventos, pagamentos e relatórios. Este
 repositório junta tudo o que é preciso para o sistema rodar numa máquina só,
 com um `docker compose`, e para ser usado principalmente pelo celular (PWA).
+Também gera um app Android que funciona sem servidor (seção 7).
 
 Este README é o resumo único de implementação: o que tem aqui, de onde veio,
 como subir, como usar no celular, como manter e o que vem depois.
@@ -239,17 +240,68 @@ Para o banco ficar acessível em `localhost:3306` no desenvolvimento, crie um
 
 ---
 
-## 7. Próximos passos (fase 2): app nativo com Capacitor + SQLite
+## 7. App Android offline (fase 2: Capacitor + SQLite)
 
-Ideia registrada para o futuro, sem data:
+Além da versão web (PWA + servidor), o mesmo frontend vira um **app Android
+que funciona sem servidor e sem internet**. Tudo fica num banco SQLite dentro
+do celular.
 
-- Empacotar o mesmo frontend React com **Capacitor** para gerar app Android
-  (e iOS), publicável na loja.
-- Guardar os dados no próprio celular com **SQLite** (plugin
-  `@capacitor-community/sqlite`), para funcionar sem servidor e sem internet.
-- Isso exige reescrever as regras de negócio que hoje estão no backend Spring
-  (pedidos, status, pagamentos, relatórios) em TypeScript dentro do app, e
-  pensar em backup e sincronização dos dados do celular (por exemplo, exportar
-  para o Google Drive).
-- Até lá, a PWA desta fase cobre o uso pelo celular com o servidor rodando no
-  PC da loja ou numa VPS.
+### Como funciona
+
+- As telas são as mesmas. No build do app (`npm run build:app`), o axios não
+  usa a rede: um *adapter* entrega cada requisição para a **API local** em
+  `frontend/src/local/`, que tem as mesmas rotas `/api/v1/...`, as mesmas
+  respostas e os mesmos erros do backend Spring.
+- As regras do backend (pedidos, máquina de status, pagamentos, relatórios,
+  cadastros, usuários) foram reescritas em JavaScript em
+  `frontend/src/local/rotas/`. Os cenários dos testes Java foram portados para
+  `frontend/src/local/__tests__/` (rodam com `npm test`, sem celular).
+- O banco é o próprio SQLite compilado para WebAssembly (sql.js). Ele é gravado
+  como arquivo na pasta privada do app depois de cada alteração (arquivo
+  temporário + troca, para nunca ficar pela metade). Dinheiro em centavos.
+- Na primeira abertura o app pede para criar o administrador. Não é possível
+  desativar ou remover o último administrador.
+- O compartilhar da ficha do pedido usa o compartilhar nativo do Android.
+  Fontes e lista de estados vêm dentro do app; a busca de CEP e de cidades só
+  funciona com internet (sem rede, preenche à mão).
+- Não tem mensageria (WhatsApp automático): o aviso ao cliente é pelo botão
+  Compartilhar.
+
+### Backup (importante)
+
+Os dados ficam **só no celular**. Por isso:
+
+- Menu **Backup > Fazer backup agora** gera o arquivo `.sqlite` e abre o
+  compartilhar do Android: mande para o Google Drive, WhatsApp ou e-mail.
+- A Visão Geral avisa quando passa **7 dias sem backup**.
+- **Restaurar** troca todos os dados pelos do arquivo (também dá para fazer
+  na primeira abertura de um celular novo, pelo link "Já tenho um backup").
+- O app guarda sozinho uma cópia por dia dentro dele (últimas 7), que ajuda a
+  desfazer enganos mas some se o app for desinstalado.
+- O backup automático do Android (Google One) também copia os dados do app
+  quando está ligado no aparelho (`allowBackup`).
+
+### Gerar e instalar o APK
+
+O GitHub Actions gera o APK (workflow **App Android**): em *Actions > App
+Android*, abra a última execução e baixe o artefato `tem-na-festa-apk`.
+Descompacte, passe o `app-debug.apk` para o celular e instale (o Android pede
+para permitir "instalar apps desta fonte").
+
+Para gerar na máquina (precisa de Node 24, JDK 21 e Android Studio/SDK):
+
+```bash
+cd frontend
+npm ci
+npm run android            # build do app + cap sync
+cd android && ./gradlew assembleDebug
+# APK em android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Para testar a versão app no navegador do PC (banco no IndexedDB):
+`npm run dev:app`.
+
+### Próximos passos possíveis
+
+- APK assinado para publicar na Play Store (hoje é APK de teste, *debug*).
+- iPhone: o Capacitor também gera iOS, mas exige Mac e conta paga da Apple.

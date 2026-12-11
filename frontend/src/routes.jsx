@@ -13,6 +13,8 @@ import DetalhesPedido from "./components/pages/DetalhesPedido";
 import RotaLogin from "./RotaLogin";
 import RotaProtegida from "./RotaProtegida";
 import Relatorios from "./components/pages/RelatoriosSobDemanda";
+import Backup from "./components/pages/Backup";
+import { MODO_APP } from "./config/modo";
 
 export const routes = createBrowserRouter([
   {
@@ -40,6 +42,8 @@ export const routes = createBrowserRouter([
       { path: "/pedidos/:id", element: <DetalhesPedido /> },
     ],
   },
+  // Só no app: backup e restauração dos dados do celular.
+  ...(MODO_APP ? [{ path: "/backup", element: <Backup /> }] : []),
   {
     path: "*",
     element: <Navigate to="/" replace />,

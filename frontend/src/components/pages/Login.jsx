@@ -4,6 +4,8 @@ import "../css/login.css";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
+import { MODO_APP } from "../../config/modo";
+import PrimeiroAcesso from "../login/PrimeiroAcesso";
 
 function Login({ destinoAposLogin }) {
 
@@ -14,6 +16,15 @@ function Login({ destinoAposLogin }) {
   const timeoutErroRef = useRef(null);
 
   const navigate = useNavigate();
+  // No app, o primeiro uso no celular pede para criar o administrador.
+  const [primeiroAcesso, setPrimeiroAcesso] = useState(MODO_APP ? null : false);
+
+  useEffect(() => {
+    if (!MODO_APP) return;
+    api.get("/app/primeiro-acesso")
+      .then(({ data }) => setPrimeiroAcesso(Boolean(data?.pendente)))
+      .catch(() => setPrimeiroAcesso(false));
+  }, []);
 
   function limparErroLogin() {
     window.clearTimeout(timeoutErroRef.current);
@@ -85,6 +96,12 @@ function Login({ destinoAposLogin }) {
       <div className="login-card">
         <LogoSection />
 
+        {primeiroAcesso === null ? null : primeiroAcesso ? (
+          <PrimeiroAcesso
+            aoConcluir={() => navigate("/visao-geral", { replace: true })}
+            aoRestaurar={() => navigate("/backup")}
+          />
+        ) : (
         <LoginForm
           logar={logar}
           emailDigitado={emailDigitado}
@@ -96,6 +113,7 @@ function Login({ destinoAposLogin }) {
           erro={erroLogin}
           limparErro={limparErroLogin}
         />
+        )}
 
       </div>
     </div>

@@ -136,6 +136,7 @@ function Usuarios() {
 
         }
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- buscarUsuarios é recriada a cada render; carrega só quando a lista precisa atualizar
     }, [acessoLiberado, paginaAtual, busca]);
 
     useEffect(() => {

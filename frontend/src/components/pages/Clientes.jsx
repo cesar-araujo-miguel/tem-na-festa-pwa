@@ -92,6 +92,7 @@ function Clientes() {
 
     useEffect(() => {
         buscarClientes(busca, paginaAtual);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- buscarClientes é recriada a cada render; a busca deve rodar só quando os filtros mudam
     }, [busca, paginaAtual, versaoLista]);
 
     useEffect(() => {
@@ -117,7 +118,6 @@ function Clientes() {
     }
 
     async function cadastrarCliente(cliente) {
-    try {
         const enderecoInformado = [cliente.cep, cliente.logradouro, cliente.numero,
             cliente.complemento, cliente.bairro, cliente.cidade, cliente.estado]
             .some((valor) => valor?.trim());
@@ -144,13 +144,9 @@ function Clientes() {
         recarregarClientes();
 
         return responseCliente.data;
-    } catch (erro) {
-        throw erro;
-    }
 }
 
     async function editarCliente(cliente) {
-    try {
         const enderecoInformado = [cliente.cep, cliente.logradouro, cliente.numero,
             cliente.complemento, cliente.bairro, cliente.cidade, cliente.estado]
             .some((valor) => valor?.trim());
@@ -180,9 +176,6 @@ function Clientes() {
 
         return responseCliente.data;
 
-    } catch (erro) {
-        throw erro;
-    }
 }
 
     function abrirModalRemover(cliente) {

@@ -289,6 +289,7 @@ function DetalhesPedido() {
         };
 
         buscarPedido();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- carrega o pedido só quando o id muda; os métodos de pagamento são aplicados no efeito abaixo
     }, [id]);
 
     useEffect(() => {
@@ -486,7 +487,7 @@ function DetalhesPedido() {
             return pedidoAtualizado;
         } catch (error) {
             console.error("Erro ao atualizar pedido:", error);
-            throw new Error(mensagemErroPedido(error, "Não foi possível atualizar o pedido."));
+            throw new Error(mensagemErroPedido(error, "Não foi possível atualizar o pedido."), { cause: error });
         }
     }
 
