@@ -1,0 +1,61 @@
+.switch-status {
+  flex: none;
+
+  width: 64px;
+  min-width: 64px;
+  max-width: 64px;
+
+  height: 36px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: #e7e0da;
+
+  position: relative;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+
+  padding: 0;
+  
+  outline: none;
+}
+
+.switch-status:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.switch-status.ativo {
+  background: #BC5A6C;
+}
+
+.switch-status:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.switch-status-bolinha {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  position: absolute;
+
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+
+  transition: 0.25s;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.switch-status.ativo .switch-status-bolinha {
+  left: 32px;
+}

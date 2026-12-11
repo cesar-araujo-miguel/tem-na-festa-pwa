@@ -1,0 +1,424 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+}
+
+/* Fundo página e card */
+.login-pagina {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #FFFBF2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+}
+
+.login-card {
+    width: min(1200px, 100%);
+    min-width: 0;
+    min-height: min(700px, calc(100dvh - 64px));
+    display: grid;
+    grid-template-columns: minmax(0, 52%) minmax(0, 48%);
+    background: #422f24;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+/* Seção da logo */
+
+.logo-section {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: clamp(36px, 8vh, 90px);
+}
+
+.logo-circulo {
+    position: relative;
+    z-index: 2;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: #422f24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), 0 0 100px rgba(0, 0, 0, 0.6);
+}
+
+.logo-circulo img {
+    width: 250px;
+}
+
+.icones-fundo {
+    position: absolute;
+    bottom: -18px;
+    left: -20px;
+    width: 120%;
+    z-index: 1;
+}
+
+.icones-fundo img {
+    width: 100%;
+    display: block;
+    opacity: 0.18;
+}
+
+/* Seção do Formulário */
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(36px, 6vw, 80px) clamp(24px, 4vw, 50px);
+}
+
+.login-mensagem-erro {
+    position: fixed;
+    z-index: 9999;
+    top: 20px;
+    right: 20px;
+    width: max-content;
+    max-width: min(460px, calc(100vw - 40px));
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #b42318;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+    .login-mensagem-erro {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+        padding: 14px;
+    }
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 28px;
+}
+
+.input-container input {
+    height: 45px;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #422f24;
+    font-size: 18px !important;
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+}
+
+.input-container input::placeholder {
+    color: #6f5650;
+    opacity: 0.7;
+}
+
+.input-container fieldset {
+    border: 3px solid #BC5A6C;
+    border-radius: 12px;
+    padding: 0 18px 8px 18px;
+    background: #FFFBF2;
+}
+
+.input-container fieldset:focus-within {
+    border-color: #A94D5D;
+    box-shadow: 0 0 0 3px rgba(188, 90, 108, 0.16);
+}
+
+.input-container legend {
+    padding: 0 10px;
+    margin-left: 10px;
+    color: white;
+    font-size: 16px;
+    background: #422f24;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 48px;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0px 1000px #fffbf2 inset !important;
+    -webkit-text-fill-color: #422f24 !important;
+    font-size: 18px !important;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 300 !important;
+    border-radius: 0;
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100% !important;
+    zoom: 1 !important;
+}
+
+.mostrar-senha {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #422f24;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, color 0.2s ease;
+    padding: 0;
+}
+
+.mostrar-senha:hover {
+    opacity: 1;
+    color: #BC5A6C;
+}
+
+.mostrar-senha ion-icon {
+    font-size: 22px;
+}
+
+.mostrar-senha:focus-visible {
+    outline: 2px solid #BC5A6C;
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* Switch de Lembrar Acesso */
+
+.lembrar-acesso-container {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    margin-left: 15px;
+}
+
+.lembrar-acesso-container .switch-login {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 64px;
+    min-width: 64px;
+    max-width: 64px;
+    height: 32px;
+}
+
+.lembrar-acesso-container .switch-login input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.lembrar-acesso-container .switch-login-bolinha {
+    position: absolute;
+    inset: 0;
+    background: #9A7A70;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lembrar-acesso-container .switch-login-bolinha::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.lembrar-acesso-container .switch-login input:checked+.switch-login-bolinha {
+    background: #BC5A6C;
+}
+
+.lembrar-acesso-container .switch-login input:checked+.switch-login-bolinha::before {
+    transform: translate(32px, -50%);
+}
+
+/* Botão Entrar */
+
+.login-button {
+    border: none;
+    background: #BC5A6C;
+    color: white;
+    cursor: pointer;
+    min-height: 56px;
+    font-size: 20px;
+    border-radius: 40px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background-color: #A94D5D;
+}
+
+@media (max-width: 900px) {
+    .login-pagina {
+        padding: 24px;
+        align-items: flex-start;
+    }
+
+    .login-card {
+        width: min(640px, 100%);
+        min-height: calc(100dvh - 48px);
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 28px;
+        box-shadow: none;
+    }
+
+    .logo-section {
+        min-height: 210px;
+        padding: 24px 20px 12px;
+        align-items: center;
+    }
+
+    .logo-circulo {
+        width: 160px;
+        height: 160px;
+    }
+
+    .logo-circulo img {
+        width: 128px;
+    }
+
+    .icones-fundo {
+        bottom: -42px;
+        left: -10%;
+        width: 120%;
+    }
+
+    .form-section {
+        padding: 20px clamp(24px, 7vw, 48px) 40px;
+    }
+
+    .input-container {
+        margin-bottom: 22px;
+    }
+
+    .login-button {
+        min-height: 54px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-pagina {
+        padding: 0;
+    }
+
+    .login-card {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        border-radius: 0;
+    }
+
+    .logo-section {
+        min-height: 160px;
+        padding: 18px 16px 8px;
+    }
+
+    .logo-circulo {
+        width: 128px;
+        height: 128px;
+    }
+
+    .logo-circulo img {
+        width: 100px;
+    }
+
+    .icones-fundo {
+        bottom: -54px;
+    }
+
+    .form-section {
+        padding: 18px 22px 32px;
+    }
+
+    .input-container input {
+        height: 42px;
+        font-size: 16px !important;
+    }
+
+    .input-container fieldset {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .input-container legend {
+        font-size: 14px;
+    }
+
+    .lembrar-acesso-container {
+        gap: 12px;
+        margin-top: 18px;
+        margin-left: 4px;
+        font-size: 15px;
+    }
+
+    .login-button {
+        min-height: 52px;
+        font-size: 17px;
+    }
+}
+
+@media (max-height: 650px) and (max-width: 900px) {
+    .login-pagina {
+        align-items: flex-start;
+    }
+
+    .login-card {
+        min-height: auto;
+    }
+
+    .logo-section {
+        min-height: 140px;
+        padding-top: 16px;
+    }
+
+    .logo-circulo {
+        width: 112px;
+        height: 112px;
+    }
+
+    .logo-circulo img {
+        width: 88px;
+    }
+}
