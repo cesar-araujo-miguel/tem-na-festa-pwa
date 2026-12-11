@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:app
-      - run: npx cap sync android
+      - run: npx cap sync android && node scripts/ajustar-android.mjs
 
       - name: Compilar APK (debug)
         working-directory: frontend/android

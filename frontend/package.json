@@ -11,7 +11,7 @@
     "build:app": "vite build --mode app",
     "dev:app": "vite --mode app",
     "test": "vitest run",
-    "android": "npm run build:app && cap sync android"
+    "android": "npm run build:app && cap sync android && node scripts/ajustar-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
