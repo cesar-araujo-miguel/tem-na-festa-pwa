@@ -51,7 +51,6 @@ services:
       context: ./frontend
       args:
         VITE_API_URL: /api/v1
-        VITE_CNPJ: ${CNPJ:-}
     restart: unless-stopped
     depends_on:
       - backend

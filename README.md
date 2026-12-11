@@ -86,7 +86,6 @@ Depois de 1 a 2 minutos o sistema está em `http://localhost:8080` (ou na
 | `PORTA_WEB` | Porta na máquina (padrão 8080). |
 | `URL_PUBLICA` | Endereço(s) por onde o sistema é aberto, separados por vírgula. O backend recusa login vindo de outro endereço (CORS). |
 | `COOKIE_SECURE` | `true` quando o acesso é por HTTPS (túnel). `false` em http puro na rede local. |
-| `CNPJ` | Opcional, aparece no recibo. |
 | `CLOUDFLARE_TUNNEL_TOKEN` | Opcional, ver seção 3. |
 
 ### Primeira subida

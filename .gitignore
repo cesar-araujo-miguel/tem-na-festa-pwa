@@ -3,3 +3,7 @@ backups/
 node_modules/
 target/
 dist/
+
+# Cópias do .env (ex.: .env.bak, .env.local) também têm senhas
+.env.*
+!.env.example

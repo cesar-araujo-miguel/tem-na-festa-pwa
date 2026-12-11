@@ -1,8 +1,7 @@
 # Stage 1: Build
 FROM node:22-alpine AS build
 # Valores embutidos no JavaScript pelo Vite no build; o compose da raiz passa
-# cada um como build arg (VITE_API_URL=/api/v1 e o CNPJ do .env).
-ARG VITE_CNPJ
+# cada um como build arg (VITE_API_URL=/api/v1).
 ARG VITE_API_URL
 WORKDIR /app
 COPY package*.json ./
