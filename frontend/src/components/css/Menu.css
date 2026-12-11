@@ -183,6 +183,14 @@
     inset: 0;
     background: rgba(0, 0, 0, 0.5);
     z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .menu-overlay.visivel {
+    opacity: 1;
+    visibility: visible;
   }
 
   .menu {
@@ -201,5 +209,64 @@
 
   .menu.open {
     transform: translateX(0);
+  }
+}
+
+/* Celular: a barra inferior já tem o botão "Mais", então o topo fica só com o
+   nome, mais baixo e rolando junto com a página (sobra mais tela para o conteúdo).
+   O menu lateral abre pelo "Mais" ou arrastando o dedo para a direita. */
+@media (max-width: 768px) {
+  .mobile-header {
+    position: absolute;
+    height: 52px;
+    justify-content: center;
+    box-shadow: none;
+  }
+
+  .mobile-header .hamburger-btn {
+    display: none;
+  }
+
+  .mobile-logo h1 {
+    font-size: 20px;
+  }
+
+  .menu {
+    width: min(84vw, 300px);
+    padding-top: calc(24px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    border-radius: 0 20px 20px 0;
+  }
+
+  .menu-logo {
+    margin-bottom: 28px;
+  }
+
+  .menu-logo h1 {
+    font-size: 30px;
+  }
+
+  .menu-logo span {
+    font-size: 15px;
+  }
+
+  .menu-menu {
+    gap: 4px;
+  }
+
+  .menu-item {
+    height: 48px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .sub-item {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .logout-button {
+    height: 46px;
+    font-size: 16px;
   }
 }

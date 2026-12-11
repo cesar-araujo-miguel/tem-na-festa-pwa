@@ -3316,3 +3316,113 @@
     max-height: min(320px, 42dvh);
   }
 }
+
+/* Voltar + Compartilhar no topo dos detalhes do pedido */
+.pedido-header-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.compartilhar-pedido {
+  position: relative;
+}
+
+.btn-compartilhar-pedido {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 8px 16px;
+  border: 1px solid #bc5a6c;
+  border-radius: 12px;
+  background: #fffbf2;
+  color: #8e3446;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-compartilhar-pedido:hover,
+.btn-compartilhar-pedido[aria-expanded="true"] {
+  background: #f9dfe4;
+}
+
+.btn-compartilhar-pedido ion-icon {
+  font-size: 18px;
+}
+
+.compartilhar-pedido-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid #eadac6;
+  border-radius: 14px;
+  background: #fffbf2;
+  box-shadow: 0 10px 24px rgba(66, 47, 36, 0.18);
+}
+
+.compartilhar-pedido-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #422f24;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.compartilhar-pedido-menu button:hover,
+.compartilhar-pedido-menu button:focus-visible {
+  background: #f3e5cf;
+  outline: none;
+}
+
+.compartilhar-pedido-menu ion-icon {
+  font-size: 20px;
+  color: #6f432a;
+}
+
+@media (max-width: 768px) {
+  .pedido-header-acoes {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .btn-compartilhar-pedido {
+    height: 36px;
+    min-height: 36px;
+    padding: 5px 11px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .btn-compartilhar-pedido ion-icon {
+    font-size: 16px;
+  }
+}
+
+.compartilhar-pedido-gerando {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #6f432a;
+  font-size: 14px;
+}

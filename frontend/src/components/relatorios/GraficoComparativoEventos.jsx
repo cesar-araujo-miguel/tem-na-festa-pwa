@@ -14,10 +14,10 @@ function GraficoComparativoEventos(props) {
     const dados = props.dados || [];
 
     const cores = [
-        "#4F7DF0",
-        "#A78BFA",
-        "#F0B562",
-        "#F4D64D"
+        "#6F432A",
+        "#BC5A6C",
+        "#E2B77A",
+        "#E58A9B"
     ];
 
     return (
