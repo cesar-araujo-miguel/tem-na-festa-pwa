@@ -48,6 +48,10 @@ export function precisaAvisar(estado) {
     return estado.diasSemBackup == null || estado.diasSemBackup >= DIAS_PARA_AVISO;
 }
 
+function celularNoNavegador() {
+    return typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+}
+
 /** Gera o arquivo e entrega pelo compartilhar (celular) ou download (PC). */
 export async function fazerBackup() {
     const servidor = await obterServidorLocal();
@@ -72,6 +76,22 @@ export async function fazerBackup() {
             return { nome, compartilhado: false };
         }
         return { nome, compartilhado: true };
+    }
+
+    // iPhone/celular no navegador: a folha de compartilhar deixa salvar no app
+    // Arquivos, no Drive ou mandar por WhatsApp. Se o navegador não aceitar,
+    // cai no download comum.
+    if (celularNoNavegador() && typeof navigator.canShare === "function") {
+        const arquivo = new File([bytes], nome, { type: "application/octet-stream" });
+        if (navigator.canShare({ files: [arquivo] })) {
+            try {
+                await navigator.share({ files: [arquivo], title: "Backup do Tem Na Festa" });
+                return { nome, compartilhado: true };
+            } catch (erro) {
+                if (erro?.name === "AbortError") return { nome, compartilhado: false };
+                console.warn("[backup] compartilhar falhou, usando download:", erro);
+            }
+        }
     }
 
     const url = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.sqlite3" }));

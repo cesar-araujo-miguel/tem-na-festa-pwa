@@ -15,6 +15,7 @@ export function obterServidorLocal() {
         servidor = (async () => {
             const SQL = await initSqlJs({ locateFile: () => wasmUrl });
             const persistencia = criarPersistencia();
+            pedirArmazenamentoPersistente();
             const bytes = await persistencia.carregar();
             const local = new ServidorLocal({ SQL, bytes, persistencia, sessao: sessaoNoNavegador() });
             if (!bytes) await local.gravar();
@@ -24,4 +25,13 @@ export function obterServidorLocal() {
         servidor.catch(() => { servidor = null; });
     }
     return servidor;
+}
+
+// No navegador (versão do GitHub Pages, usada no iPhone), pede para o sistema não
+// apagar os dados do site quando faltar espaço. No app Android não faz diferença.
+function pedirArmazenamentoPersistente() {
+    if (typeof navigator === "undefined" || !navigator.storage?.persist) return;
+    navigator.storage.persisted()
+        .then((jaPersistente) => (jaPersistente ? true : navigator.storage.persist()))
+        .catch(() => {});
 }

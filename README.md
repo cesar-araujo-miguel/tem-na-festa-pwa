@@ -301,6 +301,26 @@ cd android && ./gradlew assembleDebug
 Para testar a versão app no navegador do PC (banco no IndexedDB):
 `npm run dev:app`.
 
+### iPhone: versão offline no GitHub Pages
+
+O iPhone não instala APK. Para ele, a mesma versão offline (telas iguais, API
+local em SQLite) é publicada como PWA no GitHub Pages pelo workflow
+`.github/workflows/pages.yml` (a cada push na `main` que mexa no `frontend/`, ou
+manualmente). Os dados ficam só no aparelho, guardados pelo navegador; o site
+publicado não tem dado nenhum.
+
+- Ativar uma vez: **Settings > Pages > Source = GitHub Actions**. Em repositório
+  privado, o Pages exige GitHub Pro (incluído no GitHub Student Developer Pack).
+- Build local: `npm run build:pages` (subcaminho em `BASE_PATH`, padrão
+  `/tem-na-festa-pwa/`); `npx vite preview --mode pages` para testar.
+- No iPhone: abrir o endereço no **Safari**, tocar em Compartilhar >
+  **Adicionar à Tela de Início** e só então abrir pelo ícone e criar o
+  administrador. O app da Tela de Início guarda os dados separado da aba do
+  Safari: o que for criado na aba não aparece no ícone.
+- Backup: o botão abre a folha de compartilhar do iPhone (Salvar em Arquivos,
+  Drive, WhatsApp). Faça com frequência: se o app for removido da Tela de
+  Início, os dados vão junto.
+
 ### Próximos passos possíveis
 
 - APK assinado para publicar na Play Store (hoje é APK de teste, *debug*).
