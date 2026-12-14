@@ -138,8 +138,8 @@ api.interceptors.response.use(
             && caminho !== "/usuarios/login"
             && caminho !== "/auth/login"
             && typeof window !== "undefined"
-            && window.location.pathname.replace(/\/+$/, "") !== "/login") {
-            window.location.replace("/login");
+            && !window.location.pathname.replace(/\/+$/, "").endsWith("/login")) {
+            window.location.replace(`${import.meta.env.BASE_URL}login`);
         }
 
 

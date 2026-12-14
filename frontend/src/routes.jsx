@@ -48,4 +48,7 @@ export const routes = createBrowserRouter([
     path: "*",
     element: <Navigate to="/" replace />,
   },
-]);
+], {
+  // No GitHub Pages o sistema fica num subcaminho (ex.: /tem-na-festa-pwa/).
+  basename: import.meta.env.BASE_URL.replace(/\/+$/, "") || "/",
+});

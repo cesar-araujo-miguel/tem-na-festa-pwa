@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:app": "vite build --mode app",
+    "build:pages": "vite build --mode pages && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
     "dev:app": "vite --mode app",
     "test": "vitest run",
     "android": "npm run build:app && cap sync android && node scripts/ajustar-android.mjs"
